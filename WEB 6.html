@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Full Example</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        #output {
+            margin-top: 20px;
+            color: blue;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>AJAX using XMLHttpRequest</h2>
+
+<button onclick="getData()">Get Data from Server</button>
+
+<div id="output"></div>
+
+<script>
+function getData() {
+    var xhr = new XMLHttpRequest();
+
+    // API URL
+    xhr.open("GET", "http://localhost:8080/AjaxApp/api/data", true);
+
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+                document.getElementById("output").innerHTML = xhr.responseText;
+            } else {
+                document.getElementById("output").innerHTML = "Error: " + xhr.status;
+            }
+        }
+    };
+
+    xhr.send();
+}
+</script>
+
+</body>
+</html>

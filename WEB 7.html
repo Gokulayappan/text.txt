@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced JavaScript & Functional Programming</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+        h2 {
+            color: darkblue;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid gray;
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Advanced JavaScript Functions & Functional Programming</h2>
+
+<button onclick="callbackExample()">Callback Function</button>
+<button onclick="closureExample()">Closure</button>
+<button onclick="higherOrderExample()">Higher Order Function</button>
+<button onclick="mapFilterReduce()">Map / Filter / Reduce</button>
+<button onclick="arrowFunctionExample()">Arrow Function</button>
+<button onclick="curryingExample()">Currying</button>
+
+<div id="output">Output will appear here...</div>
+
+<script>
+// Display helper
+function show(msg) {
+    document.getElementById("output").innerHTML = msg;
+}
+
+// 1. Callback Function
+function greet(name, callback) {
+    callback("Hello " + name);
+}
+
+function callbackExample() {
+    greet("Gokul", function(message) {
+        show("Callback Output: " + message);
+    });
+}
+
+// 2. Closure
+function outerFunction() {
+    let count = 0;
+    return function() {
+        count++;
+        return count;
+    }
+}
+
+function closureExample() {
+    let counter = outerFunction();
+    show("Closure Output: " + counter() + ", " + counter() + ", " + counter());
+}
+
+// 3. Higher Order Function
+function operate(a, b, func) {
+    return func(a, b);
+}
+
+function add(x, y) {
+    return x + y;
+}
+
+function higherOrderExample() {
+    let result = operate(5, 3, add);
+    show("Higher Order Function Output: " + result);
+}
+
+// 4. Map, Filter, Reduce
+function mapFilterReduce() {
+    let nums = [1, 2, 3, 4, 5];
+
+    let mapped = nums.map(n => n * 2);
+    let filtered = nums.filter(n => n % 2 === 0);
+    let reduced = nums.reduce((sum, n) => sum + n, 0);
+
+    show(
+        "Map: " + mapped + "<br>" +
+        "Filter (even): " + filtered + "<br>" +
+        "Reduce (sum): " + reduced
+    );
+}
+
+// 5. Arrow Function
+const multiply = (a, b) => a * b;
+
+function arrowFunctionExample() {
+    show("Arrow Function Output: " + multiply(4, 5));
+}
+
+// 6. Currying
+function multiplyCurried(a) {
+    return function(b) {
+        return a * b;
+    }
+}
+
+function curryingExample() {
+    let double = multiplyCurried(2);
+    show("Currying Output: " + double(5));
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>InstaConnect</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#fafafa;
+    color:#222;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    height:70px;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 30px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    border-bottom:1px solid #ddd;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#e1306c;
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#e1306c;
+}
+
+/* PAGES */
+
+.page{
+    display:none;
+    padding:20px;
+}
+
+.active{
+    display:block;
+}
+
+/* STORIES */
+
+.stories{
+    display:flex;
+    overflow-x:auto;
+    gap:15px;
+    margin-bottom:20px;
+    padding:10px;
+}
+
+.story{
+    text-align:center;
+}
+
+.story img{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    border:3px solid #e1306c;
+}
+
+/* POSTS */
+
+.feed-container{
+    max-width:700px;
+    margin:auto;
+}
+
+.post{
+    background:white;
+    margin-bottom:25px;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.post-header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:15px;
+}
+
+.post-header img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+}
+
+.post img.post-image{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+
+.actions{
+    display:flex;
+    gap:20px;
+    padding:15px;
+    font-size:24px;
+    cursor:pointer;
+}
+
+.likes{
+    padding:0 15px;
+    font-weight:bold;
+}
+
+.caption{
+    padding:10px 15px 20px;
+}
+
+.comment-box{
+    display:flex;
+    border-top:1px solid #eee;
+}
+
+.comment-box input{
+    flex:1;
+    padding:15px;
+    border:none;
+    outline:none;
+}
+
+.comment-box button{
+    padding:15px;
+    border:none;
+    background:#e1306c;
+    color:white;
+    cursor:pointer;
+}
+
+/* REELS */
+
+.reels-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.reel{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.reel video{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+
+/* CHAT */
+
+.chat-container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.messages{
+    height:300px;
+    overflow-y:auto;
+    border:1px solid #ddd;
+    padding:10px;
+    margin-bottom:10px;
+}
+
+.message{
+    background:#f1f1f1;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:10px;
+}
+
+.chat-input{
+    display:flex;
+}
+
+.chat-input input{
+    flex:1;
+    padding:12px;
+}
+
+.chat-input button{
+    padding:12px 20px;
+    border:none;
+    background:#e1306c;
+    color:white;
+}
+
+/* PROFILE */
+
+.profile{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+}
+
+.profile img{
+    <img src="C:\Users\iyapp\OneDrive\Documents\Desktop\Pictures.jpegfile (.jpg)" alt="Image Description">
+    width:140px;
+    height:140px;
+    border-radius:50%;
+}
+
+.profile h2{
+    margin-top:10px;
+}
+
+.profile-grid{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.profile-grid img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* LIVE UPDATES */
+
+.live-update{
+    background:#fff3f7;
+    padding:15px;
+    border-left:5px solid #e1306c;
+    margin-bottom:20px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        height:auto;
+        padding:15px;
+    }
+
+    .nav-links{
+        margin-top:10px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .post img.post-image{
+        height:300px;
+    }
+
+    .reel video{
+        height:300px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+    <div class="logo">InstaConnect</div>
+
+    <div class="nav-links">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('reels')">Reels</a>
+        <a href="#" onclick="showPage('chat')">Chat</a>
+        <a href="#" onclick="showPage('profile')">Profile</a>
+        <a href="#" onclick="showPage('updates')">Updates</a>
+    </div>
+</div>
+
+<!-- HOME PAGE -->
+
+<div class="page active" id="home">
+
+    <div class="stories">
+
+        <div class="story">
+            <img src="https://picsum.photos/100?1">
+            <p>ELAM</p>
+        </div>
+
+        <div class="story">
+            <img src="https://picsum.photos/100?2">
+            <p>MANOJ</p>
+        </div>
+
+        <div class="story">
+            <img src="https://picsum.photos/100?3">
+            <p>GUNA</p>
+        </div>
+
+        <div class="story">
+            <img src="https://picsum.photos/100?4">
+            <p>GOKUL</p>
+        </div>
+
+    </div>
+
+    <div class="feed-container">
+
+        <!-- POST 1 -->
+
+        <div class="post">
+
+            <div class="post-header">
+                <img src="https://picsum.photos/100?5">
+                <h4>ELAM </h4>
+            </div>
+
+            <img class="post-image" src="https://picsum.photos/700/500?6">
+
+            <div class="actions">
+                <span onclick="likePost(this)">❤️</span>
+                <span>💬</span>
+                <span>📤</span>
+            </div>
+
+            <div class="likes">120 Likes</div>
+
+            <div class="caption">
+                <b>GOKUL</b> Enjoying my vacation 🌴✨
+            </div>
+
+            <div class="comment-box">
+                <input type="text" placeholder="Add comment...">
+                <button>Post</button>
+            </div>
+
+        </div>
+
+        <!-- POST 2 -->
+
+        <div class="post">
+
+            <div class="post-header">
+                <img src="https://picsum.photos/100?7">
+                <h4>GUNA</h4>
+            </div>
+
+            <img class="post-image" src="https://picsum.photos/700/500?8">
+
+            <div class="actions">
+                <span onclick="likePost(this)">❤️</span>
+                <span>💬</span>
+                <span>📤</span>
+            </div>
+
+            <div class="likes">250 Likes</div>
+
+            <div class="caption">
+                <b>GUNA</b> Weekend vibes 😎
+            </div>
+
+            <div class="comment-box">
+                <input type="text" placeholder="Add comment...">
+                <button>Post</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- REELS PAGE -->
+
+<div class="page" id="reels">
+
+    <h1 style="margin-bottom:20px;">Trending Reels</h1>
+
+    <div class="reels-container">
+
+        <div class="reel">
+            <video controls autoplay muted loop>
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4">
+            </video>
+        </div>
+
+        <div class="reel">
+            <video controls autoplay muted loop>
+                <source src="https://www.w3schools.com/html/movie.mp4">
+            </video>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CHAT PAGE -->
+
+<div class="page" id="chat">
+
+    <div class="chat-container">
+
+        <h2>Live Chat</h2>
+
+        <div class="messages" id="messages">
+            <div class="message">Hi 👋</div>
+            <div class="message">How are you?</div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="chatText" placeholder="Type message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PROFILE PAGE -->
+
+<div class="page" id="profile">
+
+    <div class="profile">
+
+        <img src=""C:\Users\iyapp\OneDrive\Documents\Desktop\Pictures\go.jpg">
+
+        <h2>gokul.x_08</h2>
+
+        <p>Web Developer | Designer | Creator</p>
+
+        <h3>120 Posts | 5K Followers | 500 Following</h3>
+
+        <div class="profile-grid">
+
+            <img src="C:\Users\iyapp\OneDrive\Documents\Desktop\Pictures\go.jpg">
+            <img src="C:\Users\iyapp\OneDrive\Documents\Desktop\Pictures\thalapathy.jpg">
+            
+            
+            <img src="https://picsum.photos/300?15">
+            <img src="https://picsum.photos/300?16">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- LIVE UPDATE PAGE -->
+
+<div class="page" id="updates">
+
+    <h1 style="margin-bottom:20px;">Real-Time Updates</h1>
+
+    <div id="updateBox">
+
+        <div class="live-update">
+            🔴 guna uploaded a new reel
+        </div>
+
+        <div class="live-update">
+            ❤️ ELAM liked your photo
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* PAGE SWITCH */
+
+function showPage(pageId){
+
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(page=>{
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+}
+
+/* LIKE BUTTON */
+
+function likePost(element){
+
+    if(element.innerHTML === "❤️"){
+        element.innerHTML = "💖";
+    }else{
+        element.innerHTML = "❤️";
+    }
+}
+
+/* CHAT SYSTEM */
+
+function sendMessage(){
+
+    let input = document.getElementById('chatText');
+
+    if(input.value.trim() !== ""){
+
+        let messageBox = document.getElementById('messages');
+
+        let div = document.createElement('div');
+
+        div.classList.add('message');
+
+        div.innerText = input.value;
+
+        messageBox.appendChild(div);
+
+        input.value = "";
+
+        messageBox.scrollTop = messageBox.scrollHeight;
+    }
+}
+
+/* LIVE TIME UPDATES */
+
+setInterval(()=>{
+
+    let updates = [
+        "🔥 New trending reel uploaded",
+        "❤️ Someone reacted to your post",
+        "📩 New message received",
+        "👥 New follower joined",
+        "📸 New story added"
+    ];
+
+    let random = Math.floor(Math.random()*updates.length);
+
+    let updateBox = document.getElementById('updateBox');
+
+    let div = document.createElement('div');
+
+    div.classList.add('live-update');
+
+    div.innerHTML = updates[random];
+
+    updateBox.prepend(div);
+
+},5000);
+
+</script>
+
+</body>
+</html>

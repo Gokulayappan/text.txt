@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OOP Concepts in JavaScript</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+        h2 {
+            color: darkgreen;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid gray;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<h2>OOP Concepts in JavaScript</h2>
+
+<button onclick="classObject()">Class & Object</button>
+<button onclick="inheritance()">Inheritance</button>
+<button onclick="encapsulation()">Encapsulation</button>
+<button onclick="polymorphism()">Polymorphism</button>
+<button onclick="abstraction()">Abstraction</button>
+
+<div id="output">Output will appear here...</div>
+
+<script>
+
+// Display helper
+function show(msg) {
+    document.getElementById("output").innerHTML = msg;
+}
+
+// 1. Class & Object (Constructor)
+class Person {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    display() {
+        return "Name: " + this.name + ", Age: " + this.age;
+    }
+}
+
+function classObject() {
+    let p1 = new Person("Gokul", 21);
+    show("Class & Object: " + p1.display());
+}
+
+// 2. Inheritance
+class Student extends Person {
+    constructor(name, age, course) {
+        super(name, age);
+        this.course = course;
+    }
+
+    display() {
+        return super.display() + ", Course: " + this.course;
+    }
+}
+
+function inheritance() {
+    let s1 = new Student("Gokul", 21, "BCA");
+    show("Inheritance: " + s1.display());
+}
+
+// 3. Encapsulation (using private variable via closure)
+function BankAccount(balance) {
+    let _balance = balance; // private
+
+    this.deposit = function(amount) {
+        _balance += amount;
+        return _balance;
+    };
+
+    this.getBalance = function() {
+        return _balance;
+    };
+}
+
+function encapsulation() {
+    let acc = new BankAccount(1000);
+    acc.deposit(500);
+    show("Encapsulation: Balance = " + acc.getBalance());
+}
+
+// 4. Polymorphism
+class Animal {
+    speak() {
+        return "Animal makes a sound";
+    }
+}
+
+class Dog extends Animal {
+    speak() {
+        return "Dog barks";
+    }
+}
+
+function polymorphism() {
+    let a = new Animal();
+    let d = new Dog();
+    show("Polymorphism:<br>" + a.speak() + "<br>" + d.speak());
+}
+
+// 5. Abstraction
+class Car {
+    start() {
+        return "Car started";
+    }
+
+    drive() {
+        return this.start() + " and driving...";
+    }
+}
+
+function abstraction() {
+    let c = new Car();
+    show("Abstraction: " + c.drive());
+}
+
+</script>
+
+</body>
+</html>

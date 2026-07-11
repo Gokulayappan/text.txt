@@ -1,0 +1,20 @@
+<!DOCTYPE.html>
+<html>
+    <head>
+        <title> Admission form</title>
+    </head>
+    <body>
+        <h2>Admission form </h2>
+    <input type = "text" id = "name" placeholder = "Enter name">
+    <button onclick="check()">Submit</button>
+    <p id = "result"></p>
+    <script>
+        function check(){
+            let name = document.getElementById("name").value
+            if(name.length >=3)
+            document.getElementById("result").innerHTML = "valid";
+        document.getElementById("result").innerHTML= "invalid";
+
+        }
+        </script>
+    </body></html>

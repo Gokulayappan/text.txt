@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Dynamic Form</h2>
+
+<form id="myForm">
+    Name: <input type="text" id="name"><br><br>
+    Email: <input type="email" id="email"><br><br>
+    <button type="submit">Submit</button>
+</form>
+
+<p id="output"></p>
+
+<script>
+    // DOM SELECTION
+    let form = document.getElementById("myForm");
+    let output = document.getElementById("output");
+
+    // EVENT HANDLING
+    form.addEventListener("submit", function(event) {
+
+        // PREVENT PAGE RELOAD
+        event.preventDefault();
+
+        // GET VALUES
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+
+        // VALIDATION
+        if (name === "" || email === "") {
+            output.innerHTML = "Please fill all fields!";
+        } else {
+            // DISPLAY DATA
+            output.innerHTML = "Name: " + name + "<br>Email: " + email;
+        }
+    });
+</script>
+
+</body>
+</html>

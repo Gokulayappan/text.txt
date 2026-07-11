@@ -1,0 +1,25 @@
+<!DOCTYPE.html>
+<html>
+    <head>
+        <title> Libary management</title>
+    </head>
+    <body>
+        <h3>Libary management</h3>
+    
+    <button onclick="showbook()">showbook</button>
+    <p id = "demo"></p>
+    <script>
+        class book{
+            constructor(name){
+                this.name=name;
+
+            }
+        }
+        let b = new book("javascript")
+        function showbook(){
+            document.getElementById("demo").innerHTML= b.name;
+        }
+        </script>
+    </body>
+</html>
+        
